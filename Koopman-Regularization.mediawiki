@@ -1,0 +1,122 @@
+= Koopman Regularization =
+
+'''Koopman Regularization (KR)''' is a data-driven method for reconstructing the governing equations of a dynamical system from sparse or noisy samples of its vector field. It is based on [[Koopman operator theory]] and aims to produce a compact, geometrically meaningful representation of the dynamics.
+
+== Purpose ==
+
+Given measurements of a vector field,
+
+$$\dot{x} = p(x),$$
+
+KR estimates the field $p(x)$ throughout a domain, including locations not directly observed.
+
+KR is intended for:
+
+* Noise reduction in vector-field measurements
+* Generalization from sparse samples
+* Local dimensionality reduction
+* Recovery of a parsimonious dynamical-system representation
+
+== Core idea ==
+
+KR learns a set of '''Unit Velocity Measurements''' (UVMs), functions $m_j(x)$ that obey
+
+$$\nabla m_j(x)^T p(x) = 1.$$
+
+UVMs are closely related to nontrivial [[Koopman eigenfunction]]s, but avoid the trivial constant-eigenfunction solution that can arise when directly learning eigenfunctions.
+
+If a learned set of UVMs is functionally independent, its Jacobian $J(m)$ provides a reconstruction of the vector field:
+
+$$\hat{p}(x) = J(m(x))^{-1}\mathbf{1}.$$
+
+When the dynamics lie on a lower-dimensional manifold, a pseudoinverse form is used instead.
+
+== Geometric condition ==
+
+KR requires the learned UVMs $m_1,\dots,m_K$ to be '''functionally independent'''. Geometrically, their gradient vectors must span distinct directions at every sampled state.
+
+A sufficient condition for functional independence is:
+
+$$
+\sum_{j \ne k}
+\frac{\left|\langle \nabla m_j(x), \nabla m_k(x)\rangle\right|}
+{\|\nabla m_j(x)\|\,\|\nabla m_k(x)\|}
+< 1
+\quad \text{for every } k=1,\dots,K.
+$$
+
+In words, for each measurement gradient, the summed normalized alignment with all other measurement gradients must remain below one.
+
+The condition is enforced with a nonnegative margin $\delta<1$:
+
+$$\max_{x,k} \left(\sum_{j \ne k} \frac{\left|\langle \nabla m_j(x),\nabla m_k(x)\rangle\right|}{\|\nabla m_j(x)\|\,\|\nabla m_k(x)\|}
+-\delta
+\right)_+ = 0,$$
+
+where $(z)_+ = \max(z,0)$.
+
+This condition is derived from the [[Gershgorin circle theorem]] applied to the Gram matrix of the gradients. It is sufficient, but not necessary, for the Jacobian $J(m)$ to have full rank. A full-rank Jacobian ensures that the learned measurements define independent local coordinates and that vector-field reconstruction is nonsingular.
+
+== Optimization ==
+
+KR is formulated as a constrained optimization problem:
+
+$$\min_m O(m) \quad \text{subject to} \quad F(m)=0,$$
+
+where:
+
+* $O(m)$ measures how well the learned UVMs satisfy the UVM equation at sampled vector-field points.
+* $F(m)$ penalizes violations of the geometric condition.
+
+The method combines the objective and constraint in a penalty loss, then uses backtracking to keep optimization within the feasible region.
+
+== Inputs and outputs ==
+
+{| class="wikitable"
+! Item
+! Description
+|-
+| Input
+| Sampled state–velocity pairs $\{x_i,p_i\}$
+|-
+| Output
+| A functionally independent set of learned UVMs
+|-
+| Reconstructed result
+| Vector field $\hat{p}(x)$ over the target domain
+|}
+
+== Reported applications ==
+
+The paper reports that KR can:
+
+* Denoise corrupted vector-field samples
+* Reconstruct vector fields from sparse observations
+* Identify lower-dimensional local structure
+* Recover a locally planar section of the Lorenz system with two learned measurements
+
+== Limitations ==
+
+The theoretical setup assumes a simply connected reconstruction domain without:
+
+* Equilibria or singular points
+* Closed trajectories
+* Recurrent trajectories
+
+The reported evaluation is primarily based on synthetic, low-dimensional systems. Further validation is needed for real-world, high-dimensional, chaotic, or partially observed systems.
+
+== See also ==
+
+* [[Koopman operator]]
+* [[Koopman eigenfunction]]
+* [[Dynamic Mode Decomposition]]
+* [[Extended Dynamic Mode Decomposition]]
+* [[Sparse Identification of Nonlinear Dynamics]]
+* [[Physics-informed neural networks]]
+* [[System identification]]
+
+== References ==
+
+<references />
+
+* Cohen, I. (2026). ''[https://arxiv.org/pdf/2403.11302 Koopman Regularization and Independent Koopman Eigenfunction Approximation]''. arXiv:2403.11302.
