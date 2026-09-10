@@ -1,5 +1,3 @@
-= Koopman Regularization =
-
 '''Koopman Regularization (KR)''' is a data-driven method for reconstructing the governing equations of a dynamical system from sparse or noisy samples of its vector field. It is based on [[Koopman operator theory]] and aims to produce a compact, geometrically meaningful representation of the dynamics.
 
 == Purpose ==
