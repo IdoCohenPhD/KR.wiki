@@ -53,7 +53,7 @@ $$\max_{x,k} \left(\sum_{j \ne k} \frac{\left|\langle \nabla m_j(x),\nabla m_k(x
 
 where $(z)_+ = \max(z,0)$.
 
-This condition is derived from the [[Gershgorin circle theorem]] applied to the Gram matrix of the gradients. It is sufficient, but not necessary, for the Jacobian $J(m)$ to have full rank. A full-rank Jacobian ensures that the learned measurements define independent local coordinates and that vector-field reconstruction is nonsingular.
+This condition is derived from the [[Gershgorin circle theorem|https://en.wikipedia.org/wiki/Gershgorin_circle_theorem]] applied to the Gram matrix of the gradients. It is sufficient, but not necessary, for the Jacobian $J(m)$ to have full rank. A full-rank Jacobian ensures that the learned measurements define independent local coordinates and that vector-field reconstruction is nonsingular.
 
 == Optimization ==
 
