@@ -1,4 +1,4 @@
-'''Koopman Regularization (KR)''' is a data-driven method for reconstructing the governing equations of a dynamical system from sparse or noisy samples of its vector field. It is based on [[Koopman operator theory]] and aims to produce a compact, geometrically meaningful representation of the dynamics.
+'''Koopman Regularization (KR)''' is a data-driven method for reconstructing the governing equations of a dynamical system from sparse or noisy samples of its vector field. It is based on Koopman operator theory and aims to produce a compact, geometrically meaningful representation of the dynamics.
 
 == Purpose ==
 
@@ -21,7 +21,7 @@ KR learns a set of '''Unit Velocity Measurements''' (UVMs), functions $m_j(x)$ t
 
 $$\nabla m_j(x)^T p(x) = 1.$$
 
-UVMs are closely related to nontrivial [[Koopman eigenfunction]]s, but avoid the trivial constant-eigenfunction solution that can arise when directly learning eigenfunctions.
+UVMs are closely related to nontrivial Koopman eigenfunctions, but avoid the trivial constant-eigenfunction solution that can arise when directly learning eigenfunctions.
 
 If a learned set of UVMs is functionally independent, its Jacobian $J(m)$ provides a reconstruction of the vector field:
 
@@ -103,15 +103,6 @@ The theoretical setup assumes a simply connected reconstruction domain without:
 
 The reported evaluation is primarily based on synthetic, low-dimensional systems. Further validation is needed for real-world, high-dimensional, chaotic, or partially observed systems.
 
-== See also ==
-
-* [[Koopman operator]]
-* [[Koopman eigenfunction]]
-* [[Dynamic Mode Decomposition]]
-* [[Extended Dynamic Mode Decomposition]]
-* [[Sparse Identification of Nonlinear Dynamics]]
-* [[Physics-informed neural networks]]
-* [[System identification]]
 
 == References ==
 
